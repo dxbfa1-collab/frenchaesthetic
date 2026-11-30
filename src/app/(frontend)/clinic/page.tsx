@@ -207,7 +207,7 @@ export default async function ClinicHome() {
             <div data-reveal="">
               <p className="label eyebrow">Start with your concern</p>
               <h2 className="mt-5 text-[2.25rem] sm:text-[2.75rem]">
-                What would you
+                What would you{' '}
                 <span className="block italic text-accent">like to improve?</span>
               </h2>
             </div>

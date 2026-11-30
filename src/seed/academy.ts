@@ -44,13 +44,13 @@ export const trainers: DoctorSeed[] = [
   {
     name: 'Dr. Sadaf',
     slug: 'dr-sadaf',
-    // Owner, 29 Oct 2026: show MS in Gyne only (no DPT, no "Physical Therapist" title).
-    degrees: 'MS in Gyne',
+    // Owner, 1 Dec 2026: show DPT with MS in Gyne, so patients do not read her as a gynaecologist.
+    degrees: 'DPT, MS in Gyne',
     isTrainer: true,
     order: 3,
     status: 'confirmed',
     internalNote:
-      'Current staff. Shown as MS in Gyne only (owner, 29 Oct 2026). Never list her as an injectables trainer or performing doctor.',
+      'Current staff. Shown as DPT, MS in Gyne (owner, 1 Dec 2026). Never list her as an injectables trainer or performing doctor.',
   },
 ]
 

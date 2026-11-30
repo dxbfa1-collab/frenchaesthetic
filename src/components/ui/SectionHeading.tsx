@@ -29,6 +29,7 @@ export function SectionHeading({
       )}
       <Tag className={cn(eyebrow && 'mt-5', 'text-[2.375rem] sm:text-5xl lg:text-[3.5rem]')}>
         {title}
+        {accent && ' '}
         {accent && <span className="block italic text-accent">{accent}</span>}
       </Tag>
       {intro && <p className="mt-6 text-lg">{intro}</p>}

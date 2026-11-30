@@ -45,7 +45,7 @@ export function CourseCard({
       </div>
       <div className="flex flex-1 flex-col p-7 sm:p-10">
         <Heading className="text-[2.25rem] sm:text-5xl">
-          {course.shortName}
+          {course.shortName}{' '}
           <span className="block italic text-accent">Aesthetics</span>
         </Heading>
         {course.summary && <p className="mt-5 text-lg">{course.summary}</p>}

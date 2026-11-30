@@ -94,6 +94,7 @@ export function HeroSlider({ slides, label }: { slides: Slide[]; label: string }
                   className="mt-6 text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-[4.5rem]"
                 >
                   {slide.title}
+                  {slide.accent && ' '}
                   {slide.accent && (
                     <span className="hero-accent block italic text-accent">{slide.accent}</span>
                   )}

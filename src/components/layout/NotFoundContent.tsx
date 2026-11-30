@@ -10,7 +10,7 @@ export function NotFoundContent({ primary, secondary }: { primary: Action; secon
       <Container className="py-24 lg:py-32">
         <p className="label eyebrow">Page not found</p>
         <h1 className="mt-6 max-w-3xl text-[2.875rem] sm:text-6xl">
-          This page
+          This page{' '}
           <span className="block italic text-accent">is not here.</span>
         </h1>
         <p className="mt-7 max-w-xl text-lg">The link may be old or mistyped.</p>
