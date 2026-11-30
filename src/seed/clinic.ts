@@ -61,11 +61,23 @@ export const categories: CategorySeed[] = [
       'Doctor-administered injectable treatments, after an in-person medical assessment.',
   },
   { name: 'Hair', slug: 'hair', order: 5, description: 'Scalp and hair treatments.' },
-  { name: 'Body', slug: 'body', order: 6, description: 'Treatments for localised areas of fat.' },
+  {
+    name: 'Body',
+    slug: 'body',
+    order: 6,
+    description: 'Body tightening and treatments for localised areas of fat.',
+  },
+  {
+    // Owner, 1 Dec 2026: drips, cupping and diet plans are on the treatment menu.
+    name: 'Wellness & IV Drips',
+    slug: 'wellness',
+    order: 7,
+    description: "IV drips, cupping and diet plans, each started after a doctor's assessment.",
+  },
   {
     name: 'Medical Dermatology',
     slug: 'medical-dermatology',
-    order: 7,
+    order: 8,
     description: 'Skin conditions assessed and treated by a doctor.',
   },
 ]
@@ -170,7 +182,7 @@ const ready: TreatmentSeed[] = [
     // Owner, 29 Oct 2026: the clinic uses the genuine BTL EMFACE device.
   },
   {
-    name: 'RF microneedling',
+    name: 'Morpheus8 (RF microneedling)',
     slug: 'rf-microneedling',
     categorySlug: 'face-lifting-and-tightening',
     contentStatus: 'ready',
@@ -192,8 +204,8 @@ const ready: TreatmentSeed[] = [
       'You have a pacemaker or metal implants in the area',
     ],
     concernSlugs: ['acne-and-acne-scars', 'sagging-skin', 'scars-and-keloids'],
-    internalNote:
-      'Shown generically. Use the Morpheus8 name only if the genuine branded system is used.',
+    metaTitle: 'Morpheus8 RF Microneedling in Lahore & Karachi',
+    // Owner, 1 Dec 2026: the clinic uses the genuine Morpheus8 system.
   },
   {
     name: 'Thread lift',
@@ -215,7 +227,7 @@ const ready: TreatmentSeed[] = [
     concernSlugs: ['sagging-skin'],
   },
   {
-    name: 'Hydrating facial',
+    name: 'HydraFacial',
     slug: 'hydrating-facial',
     categorySlug: 'skin-and-facials',
     contentStatus: 'ready',
@@ -227,8 +239,9 @@ const ready: TreatmentSeed[] = [
     suits: ['Most skin types', 'Before an event, or as regular care'],
     avoid: ['You have an active skin infection, cold sores or open wounds'],
     concernSlugs: ['dull-and-dehydrated-skin'],
-    internalNote:
-      'Named generically. Use "HydraFacial" only if the genuine branded system is used.',
+    priceFactors: ['Basic or Signature HydraFacial', 'Any add-ons your doctor suggests'],
+    metaTitle: 'HydraFacial in Lahore & Karachi',
+    // Owner, 1 Dec 2026: the clinic uses the genuine HydraFacial system.
   },
   {
     name: 'Chemical peels',
@@ -398,21 +411,6 @@ const later: TreatmentSeed[] = [
   toConfirm('Stem cell therapy', 'stem-cell-therapy', 'skin-and-facials', 'confirm', {
     internalNote: 'Evidence and regulatory status to check before it can be published.',
   }),
-  toConfirm('CO2 fractional laser', 'co2-fractional-laser', 'laser-treatments', 'historical', {
-    summary:
-      'An ablative laser used for resurfacing. The laser is chosen by the doctor based on concern and skin type.',
-    concernSlugs: ['acne-and-acne-scars', 'scars-and-keloids'],
-  }),
-  toConfirm('Laser hair removal', 'laser-hair-removal', 'laser-treatments', 'historical', {
-    summary:
-      'Laser energy targets hair follicles to reduce hair growth over a course of sessions. Results vary with hair colour, skin type and hormones; maintenance sessions may be needed.',
-    concernSlugs: ['unwanted-hair'],
-  }),
-  toConfirm('Tattoo removal', 'tattoo-removal', 'laser-treatments', 'historical', {
-    summary:
-      'Laser energy breaks down tattoo ink so the body can clear it gradually over several sessions. The number of sessions depends on ink colour, depth and age of the tattoo.',
-  }),
-  toConfirm('Mole removal', 'mole-removal', 'laser-treatments', 'confirm'),
   toConfirm('Keloid treatment', 'keloid-treatment', 'laser-treatments', 'confirm', {
     concernSlugs: ['scars-and-keloids'],
   }),
@@ -423,13 +421,7 @@ const later: TreatmentSeed[] = [
   toConfirm('Skin boosters', 'skin-boosters', 'injectables', 'confirm', {
     concernSlugs: ['dull-and-dehydrated-skin', 'wrinkles-and-fine-lines'],
   }),
-  toConfirm('Mesotherapy', 'mesotherapy', 'injectables', 'confirm'),
   toConfirm('PRP for face and hair', 'prp-face-and-hair', 'injectables', 'confirm', {
-    concernSlugs: ['hair-loss'],
-  }),
-  toConfirm('Hair PRP', 'hair-prp', 'hair', 'historical', {
-    summary:
-      "Platelet-rich plasma prepared from the client's own blood is applied to the scalp to support hair health. Typically a course; results vary and not everyone is a suitable candidate.",
     concernSlugs: ['hair-loss'],
   }),
   toConfirm('Hair exosome treatment', 'hair-exosome', 'hair', 'historical', {
@@ -444,11 +436,6 @@ const later: TreatmentSeed[] = [
   toConfirm('Fat freezing (cryolipolysis)', 'fat-freezing', 'body', 'historical', {
     summary:
       'A non-surgical treatment that targets localised areas of fat. Not a substitute for weight loss.',
-    concernSlugs: ['stubborn-fat'],
-  }),
-  toConfirm('Body contouring', 'body-contouring', 'body', 'historical', {
-    summary:
-      'Non-surgical treatments that target localised areas of fat. Not a substitute for weight loss.',
     concernSlugs: ['stubborn-fat'],
   }),
   toConfirm('Double chin reduction', 'double-chin-reduction', 'body', 'confirm', {
@@ -470,7 +457,466 @@ const later: TreatmentSeed[] = [
   ),
 ]
 
-export const treatments: TreatmentSeed[] = [...ready, ...later]
+/*
+  Treatment menu of 19 Nov 2026 (FMA_Treatment_Menu_A4_PRINT.pdf). The owner asked on 1 Dec 2026 for
+  every menu treatment to have its own page, live, with medical sign-off. Combination items on the
+  menu (e.g. PRP with biotin) are options on their parent page, not pages of their own. The menu's
+  prices stay off the website (owner, 28 Oct 2026). Screening points are drafts for the doctor.
+*/
+const LASER = [
+  ...ENERGY,
+  'You have a recent tan or sunburn',
+  'You take medicine that makes your skin sensitive to light, or have used isotretinoin recently',
+]
+const PLASMA = [
+  'You are pregnant or breastfeeding',
+  'You have a blood or platelet disorder, or take blood-thinning medicine',
+  'You have an active infection at the treatment area',
+]
+const DRIP = [
+  'You are pregnant or breastfeeding',
+  'You have kidney, liver or heart disease',
+  'You have had a reaction to an injection or drip before',
+]
+
+export const menuTreatments: TreatmentSeed[] = [
+  // Face lifting & tightening
+  {
+    name: 'HIFU 7D skin tightening',
+    slug: 'hifu-7d',
+    categorySlug: 'face-lifting-and-tightening',
+    contentStatus: 'ready',
+    order: 5,
+    promise: 'Focused ultrasound for the face and neck, without surgery.',
+    summary:
+      "HIFU 7D uses High-Intensity Focused Ultrasound to deliver energy beneath the skin surface on the face and neck, supporting the body's own collagen production. It is a non-surgical option for mild to moderate skin laxity.",
+    quickFacts: {
+      downtime: 'Most people return to daily activities the same day',
+      sessions: 'Decided at consultation',
+      resultsVisible: 'Develop gradually and vary by person',
+    },
+    howItWorks:
+      "Focused ultrasound energy reaches the layers beneath the skin without breaking the surface, where it supports the body's own collagen production.",
+    limits:
+      'It is not a surgical facelift and does not remove excess skin. Your doctor explains how it compares with HIFU 22D for your skin.',
+    suits: [
+      'Mild to moderate laxity on the face and neck',
+      'People who prefer a non-surgical option',
+    ],
+    avoid: [...ENERGY, 'You have metal implants or a device in the treatment area'],
+    concernSlugs: ['sagging-skin'],
+    priceFactors: [
+      'The areas treated (face, neck)',
+      'The number of sessions your doctor recommends',
+    ],
+    metaTitle: 'HIFU 7D Skin Tightening in Lahore & Karachi',
+    metaDescription:
+      'Non-surgical HIFU 7D skin tightening for the face and neck at French Medical Aesthetics. Doctor-led consultation; price given at consultation.',
+  },
+
+  // Body
+  {
+    name: 'Body HIFU',
+    slug: 'body-hifu',
+    categorySlug: 'body',
+    contentStatus: 'ready',
+    order: 1,
+    promise: 'Focused ultrasound for skin firmness on the body.',
+    summary:
+      'Body HIFU applies focused ultrasound energy beneath the skin on one body area at a time, such as the abdomen, arms or thighs, to support firmness. Areas and sessions are planned at consultation.',
+    quickFacts: {
+      downtime: 'Most people return to daily activities the same day',
+      sessions: 'Decided at consultation',
+    },
+    howItWorks:
+      'Focused ultrasound energy reaches the layers beneath the skin without breaking the surface, one body area at a time.',
+    limits: 'It is not liposuction or a weight-loss treatment. Results vary from person to person.',
+    suits: ['Mild loss of firmness on the abdomen, arms or thighs'],
+    avoid: [...ENERGY, 'You have metal implants or a device in the treatment area'],
+    concernSlugs: ['sagging-skin'],
+    priceFactors: ['The number of body areas treated', 'The number of sessions'],
+    metaTitle: 'Body HIFU Skin Tightening in Lahore & Karachi',
+  },
+  {
+    name: 'Cavitation (body contouring)',
+    slug: 'body-contouring',
+    categorySlug: 'body',
+    contentStatus: 'ready',
+    order: 2,
+    promise: 'Non-surgical contouring for small areas of stubborn fat.',
+    summary:
+      'Cavitation uses low-frequency ultrasound on localised areas of fat, such as the abdomen or thighs, as part of a body contouring plan. It is not a substitute for weight loss.',
+    quickFacts: { downtime: 'Little to no downtime', sessions: 'A course is usually planned' },
+    howItWorks:
+      'A handpiece delivers low-frequency ultrasound to the treated area while you lie comfortably. Your doctor plans the areas and the number of sessions.',
+    limits:
+      'It does not treat obesity and is not a weight-loss method. Results depend on diet and activity, and vary from person to person.',
+    suits: ['Small areas of fat that do not shift with diet and exercise'],
+    avoid: [
+      'You are pregnant or breastfeeding',
+      'You have a pacemaker, metal implants or a hernia in the area',
+      'You have liver or kidney disease',
+    ],
+    concernSlugs: ['stubborn-fat'],
+    priceFactors: ['The areas treated', 'The number of sessions'],
+    metaTitle: 'Cavitation Body Contouring in Lahore & Karachi',
+  },
+
+  // Skin & facials
+  {
+    name: 'Black Doll facial',
+    slug: 'black-doll-facial',
+    categorySlug: 'skin-and-facials',
+    contentStatus: 'ready',
+    order: 10,
+    promise: 'A carbon and laser facial for pores, oil and a refreshed look.',
+    summary:
+      'The Black Doll facial is a laser facial in which a thin carbon layer is applied to the skin and then cleared with laser light. It is chosen for oily skin, congested pores and a dull look.',
+    quickFacts: { downtime: 'Little to no downtime' },
+    limits: 'It is a facial, not a treatment for deep scarring or melasma. Results vary.',
+    suits: ['Oily skin', 'Congested pores', 'Dull-looking skin'],
+    avoid: LASER,
+    concernSlugs: ['dull-and-dehydrated-skin', 'acne-and-acne-scars'],
+    metaTitle: 'Black Doll Facial in Lahore & Karachi',
+  },
+  {
+    name: 'Detan facial',
+    slug: 'detan-facial',
+    categorySlug: 'skin-and-facials',
+    contentStatus: 'ready',
+    order: 11,
+    promise: 'A facial for skin that looks tired and uneven after sun exposure.',
+    summary:
+      'A facial that cleanses, exfoliates and treats skin that looks uneven or tired after time in the sun. Your doctor chooses the products for your skin type.',
+    quickFacts: { downtime: 'None for most people' },
+    limits: 'It does not change your natural skin colour. Daily sunscreen helps keep the result.',
+    suits: ['Uneven tone after sun exposure', 'Dull-looking skin'],
+    avoid: ['You have an active skin infection, sunburn or open wounds'],
+    concernSlugs: ['pigmentation-and-melasma', 'dull-and-dehydrated-skin'],
+    metaTitle: 'Detan Facial in Lahore & Karachi',
+  },
+  {
+    name: 'Combo facial',
+    slug: 'combo-facial',
+    categorySlug: 'skin-and-facials',
+    contentStatus: 'ready',
+    order: 12,
+    promise: 'More than one facial treatment, planned as one session.',
+    summary:
+      'A combo facial brings together more than one of our facial treatments in a single session. Your doctor chooses the combination after looking at your skin.',
+    limits: 'The combination depends on your skin on the day. Results vary.',
+    suits: ['People who want more than one concern treated in one visit'],
+    avoid: ['You have an active skin infection, cold sores or open wounds'],
+    concernSlugs: ['dull-and-dehydrated-skin'],
+    priceFactors: ['The treatments combined'],
+    metaTitle: 'Combo Facial in Lahore & Karachi',
+  },
+  {
+    name: 'Dark lips treatment',
+    slug: 'dark-lips-treatment',
+    categorySlug: 'skin-and-facials',
+    contentStatus: 'ready',
+    order: 13,
+    promise: 'Treatment for pigmentation on and around the lips.',
+    summary:
+      'A treatment for pigmentation on and around the lips. Your doctor first looks for the cause, such as sun, smoking or a reaction to a product, and then chooses the method.',
+    quickFacts: { sessions: 'Decided at consultation' },
+    limits:
+      'It does not change your natural lip colour, and results vary. Pigmentation can return if its cause continues.',
+    suits: ['Pigmentation on or around the lips'],
+    avoid: ['You are pregnant or breastfeeding', 'You have cold sores or an infection on the lips'],
+    concernSlugs: ['pigmentation-and-melasma'],
+    metaTitle: 'Dark Lips Treatment in Lahore & Karachi',
+  },
+  {
+    name: 'Dark neck treatment',
+    slug: 'dark-neck-treatment',
+    categorySlug: 'skin-and-facials',
+    contentStatus: 'ready',
+    order: 14,
+    promise: 'Treatment for darker, uneven skin on the neck.',
+    summary:
+      'A treatment for darker or uneven skin on the neck. Darkening here can be linked to friction, sun or a health condition such as insulin resistance, so your doctor checks the cause first.',
+    quickFacts: { sessions: 'Decided at consultation' },
+    limits:
+      'It does not change your natural skin colour, and results vary. If a health condition is the cause, your doctor may advise a check-up.',
+    suits: ['Darker or uneven skin on the neck'],
+    avoid: [
+      'You are pregnant or breastfeeding',
+      'You have an active skin infection or irritation on the neck',
+    ],
+    concernSlugs: ['pigmentation-and-melasma'],
+    metaTitle: 'Dark Neck Treatment in Lahore & Karachi',
+  },
+
+  // Laser treatments
+  {
+    name: 'Pico laser',
+    slug: 'pico-laser',
+    categorySlug: 'laser-treatments',
+    contentStatus: 'ready',
+    order: 10,
+    promise: 'Very short laser pulses for pigmentation and skin tone.',
+    summary:
+      'A pico laser delivers laser energy in very short pulses. It is used for pigmentation, uneven tone and skin texture, and is also part of some laser facials.',
+    quickFacts: {
+      downtime: 'Usually little; some redness is common',
+      sessions: 'A course may be recommended',
+    },
+    limits: 'Pigmentation improves gradually and can return without sun protection. Results vary.',
+    suits: ['Pigmentation', 'Uneven tone', 'Texture'],
+    avoid: LASER,
+    concernSlugs: ['pigmentation-and-melasma'],
+    metaTitle: 'Pico Laser in Lahore & Karachi',
+  },
+  {
+    name: 'CO₂ fractional laser',
+    slug: 'co2-fractional-laser',
+    categorySlug: 'laser-treatments',
+    contentStatus: 'ready',
+    order: 11,
+    promise: 'Laser resurfacing for acne scars and skin texture.',
+    summary:
+      'A CO₂ fractional laser treats tiny columns of skin at a time, leaving the skin around them intact, to support repair and resurfacing. It is used for acne scars and rough texture. It can be combined with PRGF (plasma rich in growth factors) in the same plan.',
+    quickFacts: {
+      downtime: 'Redness and peeling for several days',
+      sessions: 'A course is usually planned',
+    },
+    limits:
+      'Scars improve gradually; complete removal is not promised. Strict sun protection is needed afterwards.',
+    suits: ['Acne scars', 'Rough texture', 'Enlarged pores'],
+    avoid: [...LASER, 'You tend to form keloid scars'],
+    concernSlugs: ['acne-and-acne-scars', 'scars-and-keloids'],
+    priceFactors: ['CO₂ laser alone, or with PRGF', 'The number of sessions'],
+    metaTitle: 'CO₂ Fractional Laser for Acne Scars in Lahore & Karachi',
+  },
+  {
+    name: 'Laser hair removal',
+    slug: 'laser-hair-removal',
+    categorySlug: 'laser-treatments',
+    contentStatus: 'ready',
+    order: 12,
+    promise: 'Diode laser hair reduction for every body area.',
+    summary:
+      'Diode laser energy targets hair follicles to reduce hair growth over a course of sessions. It can be used on all body areas.',
+    quickFacts: {
+      sessions: 'A course, spaced a few weeks apart',
+      resultsVisible: 'Hair reduces gradually over the course',
+    },
+    limits:
+      'It reduces hair; it does not promise permanent removal. Results depend on hair colour, skin type and hormones, and maintenance sessions may be needed.',
+    suits: ['Unwanted hair on the face or body'],
+    avoid: LASER,
+    concernSlugs: ['unwanted-hair'],
+    priceFactors: ['The body areas treated', 'The number of sessions'],
+    metaTitle: 'Laser Hair Removal in Lahore & Karachi',
+  },
+  {
+    name: 'Tattoo removal',
+    slug: 'tattoo-removal',
+    categorySlug: 'laser-treatments',
+    contentStatus: 'ready',
+    order: 13,
+    promise: 'Laser treatment to fade unwanted tattoos.',
+    summary:
+      'Laser energy breaks tattoo ink into smaller particles that the body clears gradually over several sessions.',
+    quickFacts: { sessions: 'Several, spaced weeks apart' },
+    limits:
+      'The number of sessions depends on ink colour, depth and age. Some colours fade less, and complete removal is not promised.',
+    suits: ['Unwanted tattoos'],
+    avoid: [...LASER, 'You tend to form keloid scars'],
+    priceFactors: ['The size and colours of the tattoo', 'The number of sessions'],
+    metaTitle: 'Laser Tattoo Removal in Lahore & Karachi',
+  },
+  {
+    name: 'Mole removal',
+    slug: 'mole-removal',
+    categorySlug: 'laser-treatments',
+    contentStatus: 'ready',
+    order: 14,
+    promise: 'Removal of harmless moles, after a doctor checks them.',
+    summary:
+      'A doctor examines the mole first and, if it is suitable, removes it with the method that fits its size and position.',
+    limits:
+      'A mole that has changed in size, shape or colour may need a specialist check before removal. A small mark can remain.',
+    suits: ['Harmless moles you would like removed'],
+    avoid: [
+      'You are pregnant',
+      'The mole has changed recently, bleeds or itches (it is checked first)',
+      'You tend to form keloid scars',
+    ],
+    metaTitle: 'Mole Removal in Lahore & Karachi',
+  },
+
+  // Injectables
+  {
+    name: 'Face PRP',
+    slug: 'face-prp',
+    categorySlug: 'injectables',
+    contentStatus: 'ready',
+    order: 10,
+    promise: 'Platelet-rich plasma from your own blood, for skin quality.',
+    summary:
+      'A small amount of your blood is drawn and processed to prepare platelet-rich plasma (PRP), which is applied to or injected into the face to support skin quality. It can be combined with mesotherapy in the same session.',
+    quickFacts: {
+      downtime: 'Some redness for a day or two',
+      sessions: 'A course may be recommended',
+    },
+    limits: 'Results develop gradually and vary from person to person.',
+    suits: ['Dull or tired-looking skin', 'Fine lines', 'Uneven texture'],
+    avoid: PLASMA,
+    concernSlugs: ['dull-and-dehydrated-skin', 'wrinkles-and-fine-lines'],
+    priceFactors: ['PRP alone, or PRP with mesotherapy', 'The number of sessions'],
+    metaTitle: 'Face PRP in Lahore & Karachi',
+  },
+  {
+    name: 'Face mesotherapy',
+    slug: 'mesotherapy',
+    categorySlug: 'injectables',
+    contentStatus: 'ready',
+    order: 11,
+    promise: 'Micro-injections of nourishing ingredients into the skin.',
+    summary:
+      'Mesotherapy places tiny amounts of skin-nourishing ingredients into the skin with very fine needles, to support hydration and glow. Your doctor chooses the formula for your skin. It can be combined with PRP.',
+    quickFacts: {
+      downtime: 'Small bumps or redness for a day or two',
+      sessions: 'A course may be recommended',
+    },
+    limits: 'Results develop gradually and vary from person to person.',
+    suits: ['Dehydrated or dull-looking skin'],
+    avoid: INJECTABLE,
+    concernSlugs: ['dull-and-dehydrated-skin'],
+    priceFactors: ['Mesotherapy alone, or with PRP', 'The number of sessions'],
+    metaTitle: 'Face Mesotherapy in Lahore & Karachi',
+  },
+
+  // Hair
+  {
+    name: 'Hair PRP',
+    slug: 'hair-prp',
+    categorySlug: 'hair',
+    contentStatus: 'ready',
+    order: 1,
+    promise: 'Platelet-rich plasma from your own blood, for the scalp.',
+    summary:
+      'Platelet-rich plasma (PRP) is prepared from a small sample of your own blood and injected into the scalp to support hair health. It can be combined with biotin.',
+    quickFacts: {
+      sessions: 'A course, usually a few weeks apart',
+      resultsVisible: 'Over several months',
+    },
+    limits:
+      'Not everyone is a suitable candidate, and results vary. Your doctor checks the cause of hair loss first.',
+    suits: ['Thinning hair', 'Early hair loss'],
+    avoid: PLASMA,
+    concernSlugs: ['hair-loss'],
+    priceFactors: ['PRP alone, or PRP with biotin', 'The number of sessions'],
+    metaTitle: 'Hair PRP in Lahore & Karachi',
+  },
+  {
+    name: 'Hair stem cell treatment',
+    slug: 'hair-stem-cell',
+    categorySlug: 'hair',
+    contentStatus: 'ready',
+    order: 2,
+    promise: 'A scalp treatment for thinning hair, planned by your doctor.',
+    summary:
+      'A scalp treatment for thinning hair, applied by the doctor in a course of sessions. It can be combined with PRGF (plasma rich in growth factors). Your doctor explains the product used and whether it suits you.',
+    quickFacts: { sessions: 'A course, decided at consultation' },
+    limits:
+      'Results vary and are not promised. Your doctor checks the cause of hair loss before recommending it.',
+    suits: ['Thinning hair'],
+    avoid: PLASMA,
+    concernSlugs: ['hair-loss'],
+    priceFactors: ['The treatment alone, or with PRGF', 'The number of sessions'],
+    metaTitle: 'Hair Stem Cell Treatment in Lahore & Karachi',
+  },
+  {
+    name: 'Scalp PRGF',
+    slug: 'scalp-prgf',
+    categorySlug: 'hair',
+    contentStatus: 'ready',
+    order: 3,
+    promise: 'Plasma rich in growth factors, from your own blood, for the scalp.',
+    summary:
+      'PRGF (plasma rich in growth factors) is prepared from a small sample of your own blood and injected into the scalp to support hair health.',
+    quickFacts: { sessions: 'A course, decided at consultation' },
+    limits: 'Not everyone is a suitable candidate, and results vary.',
+    suits: ['Thinning hair', 'Early hair loss'],
+    avoid: PLASMA,
+    concernSlugs: ['hair-loss'],
+    metaTitle: 'Scalp PRGF in Lahore & Karachi',
+  },
+
+  // Wellness & IV drips
+  {
+    name: 'Glutathione drip',
+    slug: 'glutathione-drip',
+    categorySlug: 'wellness',
+    contentStatus: 'ready',
+    order: 1,
+    promise: 'A doctor-supervised IV drip with glutathione, an antioxidant.',
+    summary:
+      'Glutathione is an antioxidant the body makes itself. In this treatment it is given as an IV drip, under medical supervision, after a doctor has assessed you.',
+    quickFacts: { sessionTime: 'Given as a drip while you rest' },
+    limits:
+      'We do not promise any change to your skin colour. Your doctor explains what to expect and whether it suits you.',
+    suits: ['Adults assessed as suitable by the doctor'],
+    avoid: DRIP,
+    metaTitle: 'Glutathione Drip in Lahore & Karachi',
+  },
+  {
+    name: 'Multivitamin drip',
+    slug: 'multivitamin-drip',
+    categorySlug: 'wellness',
+    contentStatus: 'ready',
+    order: 2,
+    promise: 'A doctor-supervised IV drip of vitamins.',
+    summary:
+      'A blend of vitamins given as an IV drip, under medical supervision, after a doctor has assessed you.',
+    quickFacts: { sessionTime: 'Given as a drip while you rest' },
+    limits:
+      'It does not replace a balanced diet or treatment for a medical condition. Results vary.',
+    suits: ['Adults assessed as suitable by the doctor'],
+    avoid: DRIP,
+    metaTitle: 'Multivitamin Drip in Lahore & Karachi',
+  },
+  {
+    name: 'Cupping',
+    slug: 'cupping',
+    categorySlug: 'wellness',
+    contentStatus: 'ready',
+    order: 3,
+    promise: 'Traditional cupping, in a clinical setting.',
+    summary:
+      'Cups are placed on the skin to create gentle suction. It is done with single-use, sterile equipment, after a consultation.',
+    quickFacts: { downtime: 'Round marks on the skin for a few days are normal' },
+    limits: 'It is not a treatment for a medical condition.',
+    suits: ['Adults assessed as suitable at consultation'],
+    avoid: [
+      'You are pregnant',
+      'You have a bleeding disorder or take blood-thinning medicine',
+      'You have broken skin or an infection in the area',
+    ],
+    metaTitle: 'Cupping in Lahore & Karachi',
+  },
+  {
+    name: 'Diet plan',
+    slug: 'diet-plan',
+    categorySlug: 'wellness',
+    contentStatus: 'ready',
+    order: 4,
+    promise: 'A personal eating plan, made after your consultation.',
+    summary:
+      'A diet plan made for you after a consultation about your goals, routine and health. It can support body treatments such as cavitation.',
+    limits: 'It is not a crash diet. Results depend on following the plan and vary.',
+    suits: ['People who want a structured eating plan alongside body treatments'],
+    avoid: ['You have a medical condition that needs a specialist diet (tell your doctor)'],
+    concernSlugs: ['stubborn-fat'],
+    metaTitle: 'Diet Plan in Lahore & Karachi',
+  },
+]
+
+export const treatments: TreatmentSeed[] = [...ready, ...menuTreatments, ...later]
 
 // General answers use only confirmed facts (consultation policy, branches, the no-price decision).
 export const clinicFaqs: FaqSeed[] = [
