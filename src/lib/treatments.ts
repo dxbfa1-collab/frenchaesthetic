@@ -8,6 +8,9 @@ import type { Branch, Treatment } from '@/payload-types'
 export const treatmentIsLive = (t: Pick<Treatment, 'contentStatus' | 'medicalSignOff'>): boolean =>
   t.contentStatus === 'ready' && t.medicalSignOff === true
 
+/** "Morpheus8 (RF microneedling)" becomes "Morpheus8": for menus and headings. */
+export const shortTreatmentName = (name: string): string => name.replace(/\s*\(.*\)$/, '')
+
 export const treatmentHref = (t: { slug: string; category: { slug: string } }): string =>
   `/clinic/treatments/${t.category.slug}/${t.slug}`
 

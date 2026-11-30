@@ -36,7 +36,12 @@ import {
 } from '@/lib/payload'
 import { relationId } from '@/lib/relation'
 import { siteUrl } from '@/lib/site'
-import { DEFAULT_STEPS, TREATMENT_DISCLAIMER, treatmentHref } from '@/lib/treatments'
+import {
+  DEFAULT_STEPS,
+  TREATMENT_DISCLAIMER,
+  treatmentHref,
+  shortTreatmentName as shortName,
+} from '@/lib/treatments'
 import { clinicMessages } from '@/lib/whatsapp'
 import type { Media } from '@/payload-types'
 
@@ -67,7 +72,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** The name without its bracketed explanation, for titles and sentences. */
-const shortName = (name: string) => name.replace(/\s*\(.*\)$/, '')
 
 const listFormat = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' })
 

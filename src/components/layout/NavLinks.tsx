@@ -99,7 +99,7 @@ export function NavLinks({ items, className }: { items: NavItem[]; className?: s
                 <div
                   id={panelId}
                   hidden={!isOpen}
-                  className="mega-panel tone-dark absolute inset-x-0 top-full border-b border-hairline bg-deep-charcoal shadow-[0_30px_60px_-20px_rgb(0_0_0_/0.8)]"
+                  className="mega-panel tone-dark absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto border-b border-hairline bg-deep-charcoal shadow-[0_30px_60px_-20px_rgb(0_0_0_/0.8)]"
                   onMouseEnter={() => show(item.href)}
                   onMouseLeave={hide}
                 >
