@@ -43,6 +43,7 @@ export function PageHero({
           {eyebrow && <p className="label eyebrow rise">{eyebrow}</p>}
           <h1 className="rise rise-2 mt-6 text-[2.625rem] sm:text-6xl lg:text-[4.25rem]">
             {title}
+            {accent && ' '}
             {accent && <span className="block italic text-accent">{accent}</span>}
           </h1>
           {intro && <div className="rise rise-3 mt-7 max-w-2xl text-lg sm:text-xl">{intro}</div>}

@@ -47,7 +47,7 @@ export function ClinicFooter({
                 <Link href={`/clinic/branches/${branch.slug}`} className="group block">
                   <span className="text-fg transition-colors group-hover:text-heading">
                     {branch.name}
-                  </span>
+                  </span>{' '}
                   <span className="block text-sm text-muted">{branch.city}</span>
                 </Link>
               </li>

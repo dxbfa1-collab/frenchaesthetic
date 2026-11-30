@@ -145,7 +145,7 @@ export default async function ContactPage() {
           <div>
             <p className="label eyebrow">Write to us</p>
             <h2 className="mt-5 text-[2.375rem] sm:text-5xl">
-              Send a<span className="block italic text-accent">message.</span>
+              Send a <span className="block italic text-accent">message.</span>
             </h2>
             <p className="mt-6 text-lg">
               Prefer to write? Send your question here and the right team replies on WhatsApp. To

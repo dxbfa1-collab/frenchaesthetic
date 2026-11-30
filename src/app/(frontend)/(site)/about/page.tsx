@@ -53,7 +53,7 @@ export default function AboutPage() {
           <div data-reveal="">
             <p className="label eyebrow">The clinic</p>
             <h2 className="mt-5 text-[2.5rem] sm:text-5xl">
-              French Medical
+              French Medical{' '}
               <span className="block italic text-accent">Aesthetics</span>
             </h2>
             <p className="label mt-6 text-muted">Beauty Heaven</p>
@@ -83,7 +83,7 @@ export default function AboutPage() {
           <div data-reveal="">
             <p className="label eyebrow">The academy</p>
             <h2 className="mt-5 text-[2.5rem] sm:text-5xl">
-              French Aesthetics
+              French Aesthetics{' '}
               <span className="block italic text-accent">Academy</span>
             </h2>
             <p className="label mt-6 text-muted">Real practice. Real confidence.</p>
