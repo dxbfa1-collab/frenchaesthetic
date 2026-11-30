@@ -11,7 +11,8 @@ export type MenuColumn = { heading?: string; href?: string; topic?: string; item
 export type NavItem = {
   label: string
   href: string
-  menu?: { columns: MenuColumn[]; footer?: MenuLink }
+  /** `mobile`: the phone menu also lists the panel's links, under a fold-out. */
+  menu?: { columns: MenuColumn[]; footer?: MenuLink; mobile?: boolean }
 }
 
 /*

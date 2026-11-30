@@ -19,7 +19,7 @@ import {
   getSiteSettings,
   getTreatmentMenu,
 } from '@/lib/payload'
-import { consultationNote, treatmentHref } from '@/lib/treatments'
+import { consultationNote, shortTreatmentName, treatmentHref } from '@/lib/treatments'
 import { clinicMessages, telHref } from '@/lib/whatsapp'
 
 export const metadata: Metadata = {
@@ -50,11 +50,14 @@ export default async function ClinicLayout({ children }: { children: ReactNode }
         heading: category.name,
         href: `/clinic/treatments/${category.slug}`,
         topic: category.slug,
-        items: category.treatments
-          .slice(0, 5)
-          .map((t) => ({ label: t.name, href: treatmentHref(t) })),
+        // Every live treatment (owner, 1 Dec 2026: all treatments in the main menu).
+        items: category.treatments.map((t) => ({
+          label: shortTreatmentName(t.name),
+          href: treatmentHref(t),
+        })),
       })),
       footer: { label: 'All treatments', href: '/clinic/treatments' },
+      mobile: true,
     },
     '/clinic/concerns': {
       columns: [

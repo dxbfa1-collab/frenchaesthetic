@@ -18,7 +18,7 @@ const OLD_SERVICES: Record<string, string> = {
   profhilo: `${T}/injectables/profhilo`,
   'skin-boosters': `${T}/injectables/skin-boosters`,
   mesotherapy: `${T}/injectables/mesotherapy`,
-  'prp-face-hair': `${T}/injectables/prp-face-and-hair`,
+  'prp-face-hair': `${T}/injectables/face-prp`,
   'fat-dissolving-injection': `${T}/injectables/fat-dissolving-injections`,
   'thread-lift-skin-tightening': `${T}/face-lifting-and-tightening/thread-lift`,
   'rf-microneedling': `${T}/face-lifting-and-tightening/rf-microneedling`,

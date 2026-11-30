@@ -58,6 +58,63 @@ const TREATMENTS: Record<string, SitePhoto> = {
     'treatments/fat-dissolving-injections',
     'Injection under the chin to treat fullness',
   ),
+  // Treatment menu of Nov 2026: the closest existing illustrative photo. Drips, cupping and the
+  // diet plan have none yet, so their cards show the icon only until a photo is uploaded in the CMS.
+  'hifu-7d': photo(
+    'treatments/hifu-22d-skin-tightening',
+    'Focused ultrasound handpiece moved along the jawline during skin tightening',
+  ),
+  'body-hifu': photo('categories/body', 'Body treatment handpiece on the abdomen'),
+  'body-contouring': photo('categories/body', 'Body contouring handpiece on the abdomen'),
+  'black-doll-facial': photo(
+    'treatments/carbon-laser-facial',
+    'Laser handpiece held near the jaw during a laser facial',
+    'center 35%',
+  ),
+  'detan-facial': photo(
+    'categories/skin-and-facials',
+    'Facial mask applied with a spatula',
+    'center 40%',
+  ),
+  'combo-facial': photo(
+    'treatments/hydrating-facial',
+    'Facial treatment with a handpiece on the forehead',
+  ),
+  'dark-lips-treatment': photo(
+    'treatments/chemical-peels',
+    'Skin treatment solution brushed onto the face',
+    'center 40%',
+  ),
+  'dark-neck-treatment': photo(
+    'treatments/chemical-peels',
+    'Skin treatment solution brushed onto the skin',
+    'center 40%',
+  ),
+  'pico-laser': photo(
+    'treatments/laser-skin-treatments',
+    'Laser treatment on the face, with protective eyewear',
+    'center 40%',
+  ),
+  'co2-fractional-laser': photo(
+    'categories/laser-treatments',
+    'Doctor using a laser handpiece on a patient’s face',
+    'center 35%',
+  ),
+  'laser-hair-removal': photo('academy/laser-practical', 'Laser handpiece used on the skin'),
+  'tattoo-removal': photo('academy/laser-team', 'Team performing a laser procedure'),
+  'mole-removal': photo(
+    'categories/medical-dermatology',
+    'Doctor examining a mole with a magnifying glass',
+  ),
+  'face-prp': photo(
+    'academy/syringe-preparation',
+    'Preparing a syringe with sterile technique',
+    'center 40%',
+  ),
+  mesotherapy: photo('academy/skin-booster-vial', 'Vial and syringe for a skin treatment'),
+  'hair-prp': photo('categories/hair', 'Scalp treatment along the hairline', 'center 30%'),
+  'hair-stem-cell': photo('categories/hair', 'Treatment applied to the scalp', 'center 30%'),
+  'scalp-prgf': photo('categories/hair', 'Injection treatment on the scalp', 'center 30%'),
 }
 
 const CATEGORIES: Record<string, SitePhoto> = {
